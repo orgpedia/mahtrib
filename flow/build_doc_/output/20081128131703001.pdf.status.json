@@ -6,14 +6,19 @@
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "state": {
-    "last_revision": 6,
+    "last_revision": 7,
     "edits_file": "20081128131703001.pdf.edits.yml",
     "edits_hash": "",
     "steps": {
       "text": {
         "status": "failed",
         "reason": "PdfiumError: Failed to load document (PDFium: Data format error).",
-        "at": "2026-11-29T19:39:34.405917+00:00"
+        "at": "2026-11-30T18:40:19.961099+00:00"
+      },
+      "shapes": {
+        "status": "failed",
+        "reason": "PdfiumError: Failed to load document (PDFium: Data format error).",
+        "at": "2026-11-30T19:49:40.122576+00:00"
       }
     }
   },
@@ -22,12 +27,43 @@
     "total": 0,
     "by_code": {}
   },
-  "versions": {},
+  "versions": {
+    "text": {
+      "task": "pdf_words",
+      "version": "1",
+      "config_hash": "497851928305ad7c"
+    },
+    "text_kind": {
+      "task": "text_layer_kind",
+      "version": "1",
+      "config_hash": "7270d04f1d999b93"
+    },
+    "ocr_doubt": {
+      "task": "ocr_agreement",
+      "version": "1",
+      "config_hash": "bafa54be4d21df5e"
+    },
+    "budget_ocr": {
+      "task": "budget_tagger",
+      "version": "1",
+      "config_hash": "3feeda465e823c2e"
+    },
+    "words": {
+      "task": "pick",
+      "version": "1",
+      "config_hash": "9b85476aebb911e4"
+    },
+    "text_check": {
+      "task": "deva_check",
+      "version": "2",
+      "config_hash": "9a1b77773d6e120b"
+    }
+  },
   "output": {
     "path": "../../export/build_doc_/20081128131703001.pdf.govdoc.json.zst",
-    "sha256": "6f1e504704b42493ddc8622899c75552786aab10a61753776b877c73aa388198",
-    "size": 359,
-    "revision": 1
+    "sha256": "1067b2fb1865cfe6f362b9baa72bd5fc3c1336198903bedc9a392a639aeedb8d",
+    "size": 1301,
+    "revision": 7
   },
   "problem": {
     "step": "text",
