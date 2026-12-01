@@ -40,7 +40,7 @@ tasks := build_doc_ build_glossary_ translate_
 # make review TASK=<task>: which task's review make review opens
 TASK ?= build_doc_
 
-.PHONY: help install upgrade dev update_from_copier restamp list_recent list_all list_text_all pull_common pull_hf import input flow review scorecard export output push_hf clean_images clean_pdfs check studio
+.PHONY: help install upgrade dev update_from_copier restamp list_recent list_all list_text_all pull_common pull_hf import input flow accept estimates review scorecard export output push_hf clean_images clean_pdfs check studio
 
 help:
 	$(info Please use 'make <target>', where <target> is one of)
@@ -64,6 +64,9 @@ help:
 	$(info   flow          run every task, each making all the next one reads: $(tasks))
 	$(info                 (not while department.yml has a setting not decided: null); Gemini is never called: a task)
 	$(info                 says what waits and its cost, and make -C flow/<task> batch sends it (paid))
+	$(info                 (it says first how long it will take, and asks over ASK_OVER=30m; SKIP=<task> leaves one out))
+	$(info   accept        TASK=<task> STEPS=a..b: a change known not to reach those steps recorded as met, nothing run)
+	$(info   estimates     each task's rates for make flow's estimate refitted from its run logs)
 	$(info   review        open what to review in the browser: build_doc_'s scorecard in Studio (TASK=build_glossary_:)
 	$(info                 the candidate names; TASK=translate_: the pilot's page); runs nothing)
 	$(info   scorecard     build_doc_'s scorecard again (make flow makes it): flow/build_doc_/review/setup/scorecard.html)
@@ -192,8 +195,19 @@ restamp:
 	$(run) make -C flow/translate_ restamp
 
 flow: $(addprefix flow/,$(tasks))
+# SKIP=<task> (or several, spaced): left out of this run, nothing recorded; the next run asks again (decision 52)
 $(addprefix flow/,$(tasks)):
-	$(run) make -C $@
+	@if echo " $(SKIP) " | grep -q " $(notdir $@) "; then echo "$@: skipped (SKIP)"; else $(run) make -C $@; fi
+
+# make accept TASK=<task> STEPS=a..b: a change known not to reach those steps' output recorded as met, nothing run
+# (orgpedia/doc docflow.md §P26d); make estimates: each task's rates refitted from its run logs (§P26e)
+accept:
+	@test -n "$(TASK)" || { echo "make accept TASK=build_doc_|translate_ STEPS=a..b"; exit 2; }
+	$(run) make -C flow/$(TASK) accept STEPS=$(STEPS)
+
+estimates:
+	$(run) make -C flow/build_doc_ estimates
+	$(run) make -C flow/translate_ estimates
 flow/build_glossary_: flow/build_doc_
 flow/translate_: flow/build_glossary_
 
