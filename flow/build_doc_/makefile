@@ -26,7 +26,7 @@ export STUDIO_ROOT ?= $(abspath $(CURDIR)/../../..)
 # make studio: a Studio of this task alone, which can run the flow again (r); on a port of its own
 PORT ?= 8811
 
-.PHONY: all values input listed sources import import_listed flow validate issues scorecard explain restamp accept estimates expect check export output repeats tables studio review
+.PHONY: all values input listed sources import import_listed flow validate issues scorecard explain restamp accept estimates warmup_studio expect check export output repeats tables studio review
 
 # everything, the files the tasks after it read included (the template's §G4a): the run, then the reports
 # the issues, repeats and tables are steps of the flow (decision 52): make flow writes them; docflow validate left the
@@ -98,6 +98,12 @@ issues: values
 # every other department's scorecard (the repos next to this one) and this one's last
 scorecard:
 	$(run) mahdept report scorecard --studio http://localhost:$(STUDIO_PORT)/
+
+# the page images Studio shows rendered in advance, the GRs from FROM on (mahdept studio warmup), so a GR opens at once
+# in make review; a GR already rendered is passed over without reading it
+FROM ?= 2020
+warmup_studio: values
+	$(run) mahdept studio warmup --from $(FROM)
 
 # the GovDoc files moved to chains on the output (orgpedia/doc docflow.md §P7): no step run, nothing paid, what explain
 # says stays as it was; a step that runs again and makes the same output then re-runs nothing after it

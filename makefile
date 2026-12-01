@@ -40,7 +40,7 @@ tasks := build_doc_ build_glossary_ translate_
 # make review TASK=<task>: which task's review make review opens
 TASK ?= build_doc_
 
-.PHONY: help install upgrade dev update_from_copier restamp list_recent list_all list_text_all pull_common pull_hf import input flow accept estimates review scorecard export output push_hf clean_images clean_pdfs check studio
+.PHONY: help install upgrade dev update_from_copier restamp list_recent list_all list_text_all pull_common pull_hf import input flow accept estimates warmup_studio review scorecard export output push_hf clean_images clean_pdfs check studio
 
 help:
 	$(info Please use 'make <target>', where <target> is one of)
@@ -69,6 +69,7 @@ help:
 	$(info   estimates     each task's rates for make flow's estimate refitted from its run logs)
 	$(info   review        open what to review in the browser: build_doc_'s scorecard in Studio (TASK=build_glossary_:)
 	$(info                 the candidate names; TASK=translate_: the pilot's page); runs nothing)
+	$(info   warmup_studio build_doc_'s page images rendered for Studio in advance, the GRs from FROM=2020 on)
 	$(info   scorecard     build_doc_'s scorecard again (make flow makes it): flow/build_doc_/review/setup/scorecard.html)
 	$(info   export        each task's new GovDoc files moved to export/<task>/ and linked; status records and issues)
 	$(info   push_hf       export/ packed a month to a zip in LFS/ and uploaded, with the department's lists; then commit)
@@ -210,6 +211,10 @@ estimates:
 	$(run) make -C flow/translate_ estimates
 flow/build_glossary_: flow/build_doc_
 flow/translate_: flow/build_glossary_
+
+# build_doc_'s page images rendered in advance for Studio, the GRs from FROM on (default 2020): make warmup_studio FROM=2010
+warmup_studio:
+	$(run) make -C flow/build_doc_ warmup_studio $(if $(FROM),FROM=$(FROM))
 
 # what a person reviews, in the browser (the task's make review; nothing is run): build_doc_'s scorecard in Studio,
 # or TASK=build_glossary_ (the candidate names), TASK=translate_ (the pilot's page)
