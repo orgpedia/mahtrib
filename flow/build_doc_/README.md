@@ -3,12 +3,12 @@
 <!-- issues -->
 ## Issues
 
-Over 4,843 files (written by `docflow export`).
+Over 4,846 files (written by `docflow export`).
 
 | Step | Issue | Severity | Files | Share | Count |
 |---|---|---|--:|--:|--:|
-| text | `core:text_by_ocr` | info | 1,359 | 28.1% | 4,655 |
-| text | `unipdf:no_converter` | warning | 172 | 3.6% | 474 |
+| text | `core:text_by_ocr` | info | 1,359 | 28.0% | 4,655 |
+| text | `unipdf:no_converter` | warning | 172 | 3.5% | 474 |
 | text | `core:text_left` | info | 74 | 1.5% | 226 |
 | text | `core:text_broken_reph` | warning | 16 | 0.3% | 49 |
 | text_check | `core:text_suspect` | info | 531 | 11.0% | 969 |
